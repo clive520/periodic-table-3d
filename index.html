@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>元素週期表 · 3D 原子構造</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">3D</span>
+      <div>
+        <h1>元素週期表</h1>
+        <p>點選元素，觀察原子核與電子層的立體構造</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">搜尋元素</span>
+        <input id="search" type="search" placeholder="搜尋名稱、符號或原子序…" autocomplete="off" />
+      </label>
+      <button type="button" id="btn-help" class="ghost">課堂說明</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="legend" id="legend" aria-label="元素分類圖例"></section>
+    <section class="table-wrap">
+      <div id="periodic-table" class="ptable" role="grid" aria-label="元素週期表"></div>
+    </section>
+    <p class="hint">滑鼠移到格子可預覽，點一下即可進入 3D 原子模型與學生重點。</p>
+  </main>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="overlay-inner">
+      <header class="detail-bar">
+        <button type="button" id="btn-back" class="ghost">← 返回週期表</button>
+        <div class="detail-title">
+          <span id="detail-symbol" class="detail-symbol">H</span>
+          <div>
+            <h2 id="detail-name">氫</h2>
+            <p id="detail-sub">Hydrogen · 原子序 1</p>
+          </div>
+        </div>
+        <div class="detail-nav">
+          <button type="button" id="btn-prev" class="ghost">上一個</button>
+          <button type="button" id="btn-next" class="ghost">下一個</button>
+        </div>
+      </header>
+
+      <div class="detail-body">
+        <section class="stage">
+          <canvas id="atom-canvas"></canvas>
+          <div class="stage-caption" id="stage-caption">波耳模型 · 電子沿電子層運行</div>
+          <div class="stage-controls">
+            <div class="stage-legend" aria-label="粒子圖例">
+              <span><i class="dot proton"></i>質子</span>
+              <span><i class="dot neutron"></i>中子</span>
+              <span><i class="dot electron"></i>電子</span>
+            </div>
+            <label>模型
+              <select id="view-mode">
+                <option value="orbit">軌道模型（課堂常用）</option>
+                <option value="cloud">電子雲示意（較接近真實）</option>
+              </select>
+            </label>
+            <label>速度
+              <input id="speed" type="range" min="0" max="3" step="0.1" value="1" />
+            </label>
+            <label class="check">
+              <input id="show-labels" type="checkbox" checked />
+              顯示電子層
+            </label>
+            <button type="button" id="btn-reset-cam" class="ghost">重置視角</button>
+          </div>
+          <p class="drag-hint">拖曳旋轉 · 滾輪縮放</p>
+        </section>
+
+        <aside class="info" id="info-panel"></aside>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="help-dialog" class="help-dialog">
+    <form method="dialog">
+      <h2>給老師與學生</h2>
+      <div class="help-body">
+        <p>這份教材把週期表變成可操作的原子模型：點選任一元素，就能看見<strong>質子、中子、電子層</strong>如何組成這個原子。</p>
+        <h3>課堂上建議先講這三件事</h3>
+        <ol>
+          <li><strong>原子序 = 質子數 = 中性原子的電子數。</strong> 這是辨認元素的身分證。</li>
+          <li><strong>週期 = 電子層數，主族族數 ≈ 最外層電子數。</strong> 週期表的位置其實在描述構造。</li>
+          <li><strong>軌道模型方便記憶，電子雲比較接近真實。</strong> 電子不是行星，而是以機率出現在原子核周圍。</li>
+        </ol>
+        <h3>操作</h3>
+        <ul>
+          <li>點元素：開啟 3D 原子與解說。</li>
+          <li>左右鍵或「上一個 / 下一個」：沿原子序瀏覽。</li>
+          <li>Esc：回到週期表。</li>
+        </ul>
+        <p class="note">3D 畫面為教學示意：較重的原子核會縮小粒子數量以免畫面過擠；電子層採用波耳模型的主層（K、L、M…），不是完整的量子軌域圖。</p>
+      </div>
+      <button value="ok" class="primary">開始使用</button>
+    </form>
+  </dialog>
+
+  <script src="js/three.min.js"></script>
+  <script>
+    if (typeof THREE === "undefined") {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"><\/script>');
+    }
+  </script>
+  <script src="js/elements.js"></script>
+  <script src="js/atom3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
