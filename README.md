@@ -2,10 +2,14 @@
 
 給學生用的互動週期表：點選任一元素，就能看到原子核（質子／中子）與電子層的 **3D 動畫**，並閱讀該元素的性質、用途與課堂重點。
 
+- 網站：https://clive520.github.io/periodic-table-3d/
+- 原始碼：https://github.com/clive520/periodic-table-3d
+
 ## 如何開啟
 
-1. 用瀏覽器直接開啟 `index.html`（Chrome、Edge、Firefox 皆可）。
-2. 或雙擊 `開啟週期表.bat`。
+1. 用瀏覽器開啟上面的網站網址。
+2. 或直接開啟 `index.html`（Chrome、Edge、Firefox 皆可）。
+3. 或雙擊 `開啟週期表.bat` / `open.bat`。
 
 第一次進入會出現「給老師與學生」說明，之後可隨時點右上角「課堂說明」再看一次。
 
